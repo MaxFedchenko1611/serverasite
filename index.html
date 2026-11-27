@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="серверы — поставка серверов для обучения моделей: B300, HGX H200 и серверы с восемью картами H200.">
+  <meta name="theme-color" content="#000000">
+  <title>серверы — поставка серверов для обучения моделей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+
+  <!-- header -->
+  <header class="header" id="header">
+    <a class="wordmark" href="#top" aria-label="серверы — наверх">серверы<span class="wordmark-dot">.</span></a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#platforms">Платформы<span class="chev">›</span></a>
+      <a href="#approach">Подход<span class="chev">›</span></a>
+      <a href="#supply">Поставка<span class="chev">›</span></a>
+      <a href="#contacts">Заявка<span class="chev">›</span></a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-small" href="#contacts">Получить предложение</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- hero -->
+    <section class="hero" id="hero">
+      <div class="scan-field" aria-hidden="true">
+        <div class="scan-row"></div><div class="scan-row"></div><div class="scan-row"></div>
+        <div class="scan-row"></div><div class="scan-row"></div><div class="scan-row"></div>
+        <div class="block-rain">
+          <span>▓░░▓▒░▓░▒░▓░░▓▒░▓░</span>
+          <span>░▒▓░░▓▒░░▓░▒▓░░░▒▓░</span>
+          <span>▒░░▓░▒░▓▓░░▒░▓░▒░░▓</span>
+        </div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="mono eyebrow" data-reveal>01 / ИНФРАСТРУКТУРА ДЛЯ ОБУЧЕНИЯ</div>
+          <h1 class="display hero-title">
+            <span class="line lemon" data-split>Серверы</span>
+            <span class="line" data-split>для обучения моделей</span>
+          </h1>
+          <p class="body hero-text" data-reveal>Собираем и поставляем машины для обучения больших моделей: B300, HGX H200 и серверы с восемью картами H200. Крупные конфигурации, собранные под конкретную задачу.</p>
+          <a class="btn btn-block" href="#contacts" data-reveal>Получить предложение</a>
+        </div>
+        <div class="hero-index mono" aria-hidden="true">
+          <span>СЕРВЕРЫ / 001</span>
+          <span>ТОЛЬКО ОБУЧЕНИЕ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- platforms -->
+    <section class="section platforms" id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <div class="mono section-label" data-reveal>02 / ПЛАТФОРМЫ</div>
+          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Три</span> <span data-split>платформы для обучения</span></h2>
+          <p class="body section-intro" data-reveal>Общее назначение каждой конфигурации. Состав и сроки фиксируются в заявке.</p>
+        </div>
+        <div class="grid-three products" data-reveal>
+          <article class="product">
+            <div class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 96 96">
+                <path d="M34 24V10m14 14V10m14 14V10M34 72v14m14-14v14m14-14v14M24 34H10m0 14h14m0 14H10m62-28h14m0 14H72m0 14h14" stroke-width="2"/>
+                <rect x="24" y="24" width="48" height="48" stroke-width="2"/>
+                <rect class="fill" x="38" y="38" width="20" height="20"/>
+                <circle class="node" cx="86" cy="24" r="4"/>
+              </svg>
+            </div>
+            <div class="product-meta mono">01 / ФЛАГМАН</div>
+            <h3 class="card-title">B300</h3>
+            <p class="card-sub">Флагманская платформа</p>
+            <p class="body card-copy">Для самых тяжёлых задач обучения: максимальная ёмкость памяти и вычислительная плотность в одной машине.</p>
+          </article>
+          <article class="product">
+            <div class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 96 96">
+                <rect x="8" y="16" width="80" height="64" stroke-width="2"/>
+                <rect class="fill" x="18" y="26" width="24" height="18"/>
+                <rect class="fill" x="54" y="26" width="24" height="18"/>
+                <rect class="fill" x="18" y="54" width="24" height="18"/>
+                <rect class="fill" x="54" y="54" width="24" height="18"/>
+                <path d="M42 35h12M42 63h12M18 80v6m60-6v6" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="product-meta mono">02 / ПЛАТФОРМА HGX</div>
+            <h3 class="card-title">HGX H200</h3>
+            <p class="card-sub">Проверенная платформа</p>
+            <p class="body card-copy">Сбалансированный вариант для крупных задач обучения и многоузловых кластеров.</p>
+          </article>
+          <article class="product">
+            <div class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 96 96">
+                <path d="M8 82h80" stroke-width="2.5"/>
+                <rect x="12" y="26" width="8" height="46" stroke-width="1.6"/><rect x="22" y="26" width="8" height="46" stroke-width="1.6"/>
+                <rect x="32" y="26" width="8" height="46" stroke-width="1.6"/><rect class="fill" x="42" y="26" width="8" height="46"/>
+                <rect x="52" y="26" width="8" height="46" stroke-width="1.6"/><rect x="62" y="26" width="8" height="46" stroke-width="1.6"/>
+                <rect x="72" y="26" width="8" height="46" stroke-width="1.6"/><rect x="82" y="26" width="6" height="46" stroke-width="1.6"/>
+                <circle class="node" cx="46" cy="12" r="5"/><path d="M46 20v4" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="product-meta mono">03 / ВОСЕМЬ КАРТ</div>
+            <h3 class="card-title">H200 × 8</h3>
+            <p class="card-sub">Восьмикарточный сервер</p>
+            <p class="body card-copy">Восемь ускорителей H200 в одной системе: предсказуемая сборка и понятная интеграция в существующую инфраструктуру.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- approach -->
+    <section class="section approach" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div class="mono section-label" data-reveal>03 / ПОДХОД</div>
+          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Собрано</span> <span data-split>под обучение</span></h2>
+        </div>
+        <div class="grid-four" data-reveal>
+          <article class="cell">
+            <h3 class="cell-label">Память</h3>
+            <div class="diagram" aria-hidden="true">
+              <svg viewBox="0 0 200 130">
+                <path d="M26 26h19m-19 39h19m-19 39h19m110-78h19m-19 39h19m-19 39h19M26 26v78m148-78v78" stroke-width="1.6"/>
+                <rect x="45" y="12" width="110" height="28" stroke-width="1.6"/><rect x="45" y="51" width="110" height="28" stroke-width="1.6"/><rect x="45" y="90" width="110" height="28" stroke-width="1.6"/>
+                <rect class="fill" x="57" y="22" width="22" height="8"/><rect class="fill" x="57" y="61" width="22" height="8"/><rect class="fill" x="57" y="100" width="22" height="8"/>
+                <rect class="fill" x="126" y="61" width="16" height="8"/><circle class="node" cx="174" cy="26" r="5"/>
+              </svg>
+            </div>
+            <p class="body cell-copy">Большой объём высокопроизводительной памяти: модель, градиенты и состояние оптимизатора остаются внутри одной машины.</p>
+          </article>
+          <article class="cell">
+            <h3 class="cell-label">Связь</h3>
+            <div class="diagram" aria-hidden="true">
+              <svg viewBox="0 0 200 130">
+                <circle cx="100" cy="65" r="50" stroke-dasharray="4 6" opacity="0.5"/>
+                <circle cx="100" cy="65" r="30" stroke-width="1.6"/>
+                <path d="M100 65L28 20m72 45l72-45M100 65L28 110m72-45l72 45" stroke-width="2.2"/>
+                <rect class="fill" x="18" y="10" width="20" height="20"/><rect class="fill" x="162" y="10" width="20" height="20"/>
+                <rect class="fill" x="18" y="100" width="20" height="20"/><rect class="fill" x="162" y="100" width="20" height="20"/>
+                <circle class="fill" cx="100" cy="65" r="15"/>
+              </svg>
+            </div>
+            <p class="body cell-copy">Высокоскоростное соединение между ускорителями и узлами — обучение масштабируется без узких мест.</p>
+          </article>
+          <article class="cell">
+            <h3 class="cell-label">Тепло</h3>
+            <div class="diagram" aria-hidden="true">
+              <svg viewBox="0 0 200 130">
+                <circle cx="42" cy="65" r="32" stroke-width="1.6"/><circle cx="42" cy="65" r="10" class="fill"/>
+                <path d="M42 33l14 32-14 32-14-32z" stroke-width="1.6"/>
+                <path d="M74 65c28 0 28-42 56-42s28 84 56 84" stroke-width="2.6"/>
+                <circle class="fill" cx="100" cy="35" r="6"/><circle class="fill" cx="130" cy="65" r="6"/><circle class="fill" cx="170" cy="101" r="6"/>
+              </svg>
+            </div>
+            <p class="body cell-copy">Контур охлаждения рассчитан на долгую нагрузку: частота не проседает в середине запуска.</p>
+          </article>
+          <article class="cell">
+            <h3 class="cell-label">Поставка</h3>
+            <div class="diagram" aria-hidden="true">
+              <svg viewBox="0 0 200 130">
+                <path d="M20 108h52V76h52V44h58" stroke-width="2.6"/>
+                <rect class="fill" x="18" y="98" width="20" height="20"/>
+                <rect x="66" y="66" width="20" height="20" stroke-width="1.6"/><rect x="118" y="34" width="20" height="20" stroke-width="1.6"/>
+                <rect class="fill" x="158" y="30" width="28" height="28"/>
+                <path class="check" d="M164 44l6 6 10-12" stroke-width="2.6"/>
+              </svg>
+            </div>
+            <p class="body cell-copy">От подбора конфигурации до установки на площадке — один технический контакт на весь проект.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- supply -->
+    <section class="section supply" id="supply">
+      <div class="container supply-grid">
+        <div class="supply-left">
+          <div class="mono section-label" data-reveal>04 / ПОСТАВКА</div>
+          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>В поставку</span> <span data-split>входит:</span></h2>
+          <p class="body supply-copy" data-reveal>Техническая часть работы — от первого разговора до первого запуска.</p>
+          <a class="btn btn-outline" href="#contacts" data-reveal>Оставить заявку</a>
+        </div>
+        <ul class="bracket-list" data-reveal>
+          <li>Подбор платформы и комплектации под задачу обучения</li>
+          <li>Сборка, проверка компонентов и нагрузочный тест</li>
+          <li>Настройка высокоскоростного соединения и сетевой связности узлов</li>
+          <li>Подготовка документации и передача системы</li>
+          <li>Сопровождение при установке и первом запуске</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- contacts -->
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="section-head contacts-head">
+          <div class="mono section-label" data-reveal>05 / КОНТАКТЫ</div>
+          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Обсудим</span> <span data-split>ваш сервер?</span></h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-details" data-reveal>
+            <div class="mono example-head">КОНТАКТЫ</div>
+            <dl class="example-list">
+              <div class="example-row">
+                <dt class="mono">ТЕЛЕФОН</dt>
+                <dd><a href="tel:+79990000000">+7 (999) 000-00-00</a></dd>
+              </div>
+              <div class="example-row">
+                <dt class="mono">TELEGRAM</dt>
+                <dd><a href="https://t.me/servera" target="_blank" rel="noopener noreferrer">@servera</a></dd>
+              </div>
+              <div class="example-row">
+                <dt class="mono">ПОЧТА</dt>
+                <dd><a href="mailto:servera@servera.com">servera@servera.com</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="lead-form" id="leadForm" novalidate data-reveal>
+            <div class="form-head mono">ЗАЯВКА НА ПОСТАВКУ</div>
+
+            <div class="field-group">
+              <label class="field-label" for="name">Имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="nameError">
+              <span class="field-error" id="nameError" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact">Телефон или Telegram</label>
+              <input id="contact" name="contact" type="text" inputmode="text" autocomplete="off" placeholder="+7 (999) 123-45-67 или @username" aria-describedby="contactError">
+              <span class="field-error" id="contactError" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" rows="3" placeholder="Задача, платформа, сроки и пожелания" aria-describedby="commentError"></textarea>
+              <span class="field-error" id="commentError" aria-live="polite"></span>
+            </div>
+
+            <button class="btn btn-block form-submit" type="submit">Отправить заявку</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-status mono"><span class="status-dot"></span> ВСЕ СИСТЕМЫ / ОБУЧЕНИЕ</div>
+        <a class="btn btn-outline footer-btn" href="#top">Наверх ↑</a>
+      </div>
+      <div class="footer-main">
+        <a class="footer-wordmark" href="#top" aria-label="серверы — наверх">серверы<span>.</span></a>
+        <div class="sitemap">
+          <div class="sitemap-col">
+            <h3 class="mono sitemap-head">РАЗДЕЛЫ</h3>
+            <a href="#platforms">Платформы</a>
+            <a href="#approach">Подход</a>
+            <a href="#supply">Поставка</a>
+            <a href="#contacts">Заявка</a>
+          </div>
+          <div class="sitemap-col">
+            <h3 class="mono sitemap-head">ПЛАТФОРМЫ</h3>
+            <a href="#platforms">B300</a>
+            <a href="#platforms">HGX H200</a>
+            <a href="#platforms">H200 × 8</a>
+          </div>
+          <div class="sitemap-col">
+            <h3 class="mono sitemap-head">ЗАЯВКА</h3>
+            <a href="#contacts">Имя</a>
+            <a href="#contacts">Телефон или Telegram</a>
+            <a href="#contacts">Комментарий</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 серверы</span>
+        <span>Только для обучения больших моделей</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
