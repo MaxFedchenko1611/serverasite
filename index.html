@@ -1,302 +1,555 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="серверы — поставка серверов для обучения моделей: B300, HGX H200 и серверы с восемью картами H200.">
-  <meta name="theme-color" content="#000000">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>серверы — поставка серверов для обучения моделей</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="серверы — поставка серверов для обучения моделей: B300, HGX H200 и серверы с восемью картами H200." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="серверы" />
+  <meta property="og:title" content="серверы — поставка серверов для обучения моделей" />
+  <meta property="og:description" content="Собираем и поставляем машины для обучения больших моделей: B300, HGX H200 и серверы с восемью картами H200." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ccircle cx='44' cy='44' r='8' fill='%23f2ff66'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"серверы"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #000000;
+      --foreground: #ffffff;
+      --muted: #b2b2b2;
+      --primary: #f2ff66;
+      --primary-foreground: #000000;
+      --border: rgba(255,255,255,.2);
+      --preview-paper: #000000;
+      --preview-grey: #737373;
+      --preview-ink: #f2ff66;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--background); color:var(--foreground); font-family:"Space Grotesk",Arial,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    html { scroll-behavior:smooth; }
+    section { scroll-margin-top:80px; }
+    :where(a, button, input, textarea):focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+    .skip-link { position:absolute; top:-100px; left:20px; z-index:20; padding:10px 16px; background:var(--primary); color:var(--primary-foreground); font-size:14px; }
+    .skip-link:focus { top:12px; }
+    nav a.active { color:var(--foreground); }
+    .nav-scrim { display:none; }
+    .nav-scrim:not([hidden]) { display:block; position:fixed; inset:80px 0 0; z-index:4; background:rgba(0,0,0,.6); }
+    .menu-toggle { position:relative; display:none; width:36px; height:36px; padding:8px 6px; border:1px solid var(--border); background:transparent; cursor:pointer; }
+    .menu-toggle span { display:block; height:1px; background:var(--foreground); }
+    .menu-toggle span + span { margin-top:6px; }
+    .menu-toggle span { height:2px; }
+    .menu-toggle::after { content:""; position:absolute; inset:-4px; }
+    header.nav-open .menu-toggle span:first-child { transform:translateY(3.5px) rotate(45deg); }
+    header.nav-open .menu-toggle span:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+    .field-error { min-height:18px; color:var(--primary); font-family:"Space Grotesk",Arial,sans-serif; font-size:13px; font-weight:700; line-height:1.4; }
+    .form input[aria-invalid="true"], .form textarea[aria-invalid="true"] { border-bottom-color:var(--primary); }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; } }
+    header { position:fixed; inset:0 0 auto; height:80px; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; z-index:5; background:color-mix(in srgb, var(--background) 86%, transparent); backdrop-filter:blur(8px); }
+    .wordmark { font-size:20px; font-weight:600; }
+    .dot { color:var(--primary); }
+    nav { display:flex; gap:28px; font-size:14px; }
+    nav a { color:var(--muted); }
+    .hero { position:relative; min-height:680px; display:flex; align-items:flex-end; overflow:hidden; }
+    canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+    .hero-copy { position:relative; z-index:1; width:100%; padding:120px 5vw 64px; max-width:1440px; margin:0 auto; }
+    #heroText { max-width:760px; }
+    .eyebrow { color:var(--muted); font-size:15px; margin-bottom:20px; }
+    h1 { font-size:clamp(48px,7vw,96px); line-height:.94; letter-spacing:-.05em; font-weight:400; margin:0; }
+    .accent { color:var(--primary); }
+    .sub { max-width:620px; margin:24px 0 32px; color:var(--muted); font-size:17px; line-height:1.55; }
+    .cta { display:inline-flex; background:var(--primary); color:var(--primary-foreground); padding:12px 24px; font-size:15px; font-weight:600; }
+    section { position:relative; overflow:hidden; padding:100px 5vw; }
+    .wash { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .wrap { position:relative; z-index:1; max-width:1120px; margin:0 auto; }
+    .section-label { font-family:"Space Grotesk",Arial,sans-serif; font-size:15px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); margin:0 0 20px; }
+    h2 { font-size:clamp(36px,5vw,64px); font-weight:400; letter-spacing:-.045em; line-height:1.02; margin:0 0 20px; }
+    .lead { color:var(--muted); max-width:620px; font-size:17px; }
+    .cards { margin-top:64px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { position:relative; display:flex; flex-direction:column; min-height:360px; padding:32px 28px; border:1px solid var(--border); background:color-mix(in srgb, var(--foreground) 2%, transparent); transition:border-color .25s, transform .25s, background-color .25s; }
+    .card:hover { border-color:var(--primary); background:color-mix(in srgb, var(--primary) 4%, transparent); }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .card-meta { font-family:"Space Grotesk",Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .card-arrow { color:var(--muted); font-size:18px; opacity:0; transform:translate(-4px,4px); transition:opacity .25s, transform .25s; }
+    .card:hover .card-arrow { opacity:1; transform:none; color:var(--primary); }
+    .card-mark { width:14px; height:14px; margin:48px 0 20px; border:1px solid var(--border); position:relative; }
+    .card-mark::after { content:""; position:absolute; right:-4px; bottom:-4px; width:6px; height:6px; background:var(--primary); }
+    .card-display { margin:0; font-size:clamp(44px,5vw,72px); font-weight:400; line-height:.9; letter-spacing:-.06em; transition:color .25s; }
+    .card:hover .card-display { color:var(--primary); }
+    .card-sub { margin:16px 0 0; font-size:15px; color:var(--muted); }
+    .card-copy { margin:20px 0 0; font-size:15px; line-height:1.6; color:var(--muted); }
+    .stages { margin-top:64px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .stage { border:1px solid var(--border); padding:28px; transition:border-color .25s, background-color .25s; }
+    .stage:hover { border-color:var(--primary); background:color-mix(in srgb, var(--primary) 4%, transparent); }
+    .stage strong { font-size:22px; font-weight:500; }
+    .stage span { display:block; margin-top:12px; font-size:15px; line-height:1.6; color:var(--muted); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease, border-color .3s ease, background-color .3s ease; transition-delay:var(--delay,0ms), var(--delay,0ms), 0ms, 0ms; }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .contacts-grid { max-width:1100px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .contact-list { display:grid; gap:20px; }
+    .contact-item { padding-top:4px; }
+    .contact-item span { display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px; }
+    .contact-item a { font-size:17px; }
+    .form { width:100%; display:grid; gap:24px; }
+    .form label { display:grid; gap:8px; font-size:15px; }
+    .form input, .form textarea { width:100%; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--foreground); font:inherit; padding:10px 0; outline:none; }
+    .form input:focus, .form textarea:focus { border-bottom-color:var(--primary); }
+    .form button { justify-self:start; background:var(--primary); color:var(--primary-foreground); border:0; padding:12px 24px; font-size:15px; font-weight:600; cursor:pointer; }
+    .form button:disabled { opacity:.6; cursor:wait; }
+    .status { min-height:20px; font-size:14px; color:var(--muted); }
+    .status.error { color:var(--primary); }
+    footer { position:relative; padding:64px 5vw; background:color-mix(in srgb, var(--foreground) 3%, transparent); }
+    .footer-top { display:flex; align-items:center; justify-content:space-between; }
+    .system-status { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted); }
+    .status-dot { width:8px; height:8px; border-radius:999px; background:var(--primary); }
+    .to-top { display:inline-flex; border:1px solid var(--foreground); padding:10px 20px; font-size:13px; font-weight:700; text-transform:uppercase; }
+    .footer-main { margin-top:80px; display:flex; align-items:flex-end; justify-content:space-between; gap:64px; }
+    .footer-wordmark { font-size:clamp(64px,12vw,180px); line-height:.78; letter-spacing:-.045em; white-space:nowrap; }
+    .footer-wordmark span { color:var(--primary); }
+    .sitemap { display:grid; grid-template-columns:repeat(3,140px); gap:32px; }
+    .sitemap h3 { margin-bottom:12px; font-size:13px; font-weight:700; color:var(--muted); }
+    .sitemap a, .sitemap span { display:block; font-size:14px; line-height:1.6; }
+    .sitemap a:hover { color:var(--primary); }
+    .footer-bottom { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:24px; font-size:13px; color:var(--muted); }
+    @media (max-width:700px) {
+      nav { display:none; position:absolute; top:80px; left:5vw; right:5vw; flex-direction:column; align-items:stretch; gap:0; padding:12px; background:var(--background); border:1px solid var(--border); }
+      header.nav-open nav { display:flex; }
+      nav a { padding:12px 8px; border-bottom:1px solid var(--border); }
+      nav a:last-child { border-bottom:0; }
+      .menu-toggle { display:block; }
+      .hero { min-height:620px; }
+      .hero-copy { padding-top:120px; }
+      .cards, .stages { grid-template-columns:1fr; }
+      .contacts-grid { grid-template-columns:1fr; gap:40px; }
+      .footer-main { flex-direction:column; align-items:flex-start; gap:48px; }
+      .sitemap { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:8px; }
+      section { padding:72px 5vw; }
+    }
+  </style>
 </head>
-<body id="top">
-
-  <!-- header -->
-  <header class="header" id="header">
-    <a class="wordmark" href="#top" aria-label="серверы — наверх">серверы<span class="wordmark-dot">.</span></a>
-    <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#platforms">Платформы<span class="chev">›</span></a>
-      <a href="#approach">Подход<span class="chev">›</span></a>
-      <a href="#supply">Поставка<span class="chev">›</span></a>
-      <a href="#contacts">Заявка<span class="chev">›</span></a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn-small" href="#contacts">Получить предложение</a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
-      </button>
-    </div>
+<body>
+  <a class="skip-link" href="#top">Перейти к содержанию</a>
+  <header id="header">
+    <a class="wordmark" href="#top">серверы<span class="dot">.</span></a>
+    <nav id="nav" aria-label="Основная навигация"><a href="#platforms">Платформы</a><a href="#supply">Поставка</a><a href="#contacts">Заявка</a></nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </header>
+  <div class="nav-scrim" id="navScrim" hidden></div>
 
-  <main>
-
-    <!-- hero -->
+  <main id="top" tabindex="-1">
     <section class="hero" id="hero">
-      <div class="scan-field" aria-hidden="true">
-        <div class="scan-row"></div><div class="scan-row"></div><div class="scan-row"></div>
-        <div class="scan-row"></div><div class="scan-row"></div><div class="scan-row"></div>
-        <div class="block-rain">
-          <span>▓░░▓▒░▓░▒░▓░░▓▒░▓░</span>
-          <span>░▒▓░░▓▒░░▓░▒▓░░░▒▓░</span>
-          <span>▒░░▓░▒░▓▓░░▒░▓░▒░░▓</span>
-        </div>
-      </div>
-
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <div class="mono eyebrow" data-reveal>01 / ИНФРАСТРУКТУРА ДЛЯ ОБУЧЕНИЯ</div>
-          <h1 class="display hero-title">
-            <span class="line lemon" data-split>Серверы</span>
-            <span class="line" data-split>для обучения моделей</span>
-          </h1>
-          <p class="body hero-text" data-reveal>Собираем и поставляем машины для обучения больших моделей: B300, HGX H200 и серверы с восемью картами H200. Крупные конфигурации, собранные под конкретную задачу.</p>
-          <a class="btn btn-block" href="#contacts" data-reveal>Получить предложение</a>
-        </div>
-        <div class="hero-index mono" aria-hidden="true">
-          <span>СЕРВЕРЫ / 001</span>
-          <span>ТОЛЬКО ОБУЧЕНИЕ</span>
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <div id="heroText">
+          <div class="eyebrow">Инфраструктура для обучения моделей</div>
+          <h1>Серверы для обучения <span class="accent">больших моделей</span></h1>
+          <p class="sub">Собираем и поставляем машины для обучения больших моделей: B300, HGX H200 и серверы с восемью картами H200.</p>
+          <a class="cta" href="#contacts">Получить предложение</a>
         </div>
       </div>
     </section>
 
-    <!-- platforms -->
-    <section class="section platforms" id="platforms">
-      <div class="container">
-        <div class="section-head">
-          <div class="mono section-label" data-reveal>02 / ПЛАТФОРМЫ</div>
-          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Три</span> <span data-split>платформы для обучения</span></h2>
-          <p class="body section-intro" data-reveal>Общее назначение каждой конфигурации. Состав и сроки фиксируются в заявке.</p>
-        </div>
-        <div class="grid-three products" data-reveal>
-          <article class="product">
-            <div class="product-icon" aria-hidden="true">
-              <svg viewBox="0 0 96 96">
-                <path d="M34 24V10m14 14V10m14 14V10M34 72v14m14-14v14m14-14v14M24 34H10m0 14h14m0 14H10m62-28h14m0 14H72m0 14h14" stroke-width="2"/>
-                <rect x="24" y="24" width="48" height="48" stroke-width="2"/>
-                <rect class="fill" x="38" y="38" width="20" height="20"/>
-                <circle class="node" cx="86" cy="24" r="4"/>
-              </svg>
+    <section id="platforms">
+      <canvas class="wash" data-intensity="0.16" data-scale="3.4" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="section-label reveal">Платформы</p>
+        <h2 class="reveal">Три платформы для обучения</h2>
+        <p class="lead reveal">Общее назначение каждой конфигурации. Состав и сроки фиксируются в заявке.</p>
+        <div class="cards">
+          <article class="card reveal" style="--delay:0ms">
+            <div class="card-top">
+              <div class="card-meta">ФЛАГМАН</div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <div class="product-meta mono">01 / ФЛАГМАН</div>
-            <h3 class="card-title">B300</h3>
+            <div class="card-mark" aria-hidden="true"></div>
+            <h3 class="card-display">B300</h3>
             <p class="card-sub">Флагманская платформа</p>
-            <p class="body card-copy">Для самых тяжёлых задач обучения: максимальная ёмкость памяти и вычислительная плотность в одной машине.</p>
+            <p class="card-copy">Для самых тяжёлых задач обучения: максимальная ёмкость памяти и вычислительная плотность в одной машине.</p>
           </article>
-          <article class="product">
-            <div class="product-icon" aria-hidden="true">
-              <svg viewBox="0 0 96 96">
-                <rect x="8" y="16" width="80" height="64" stroke-width="2"/>
-                <rect class="fill" x="18" y="26" width="24" height="18"/>
-                <rect class="fill" x="54" y="26" width="24" height="18"/>
-                <rect class="fill" x="18" y="54" width="24" height="18"/>
-                <rect class="fill" x="54" y="54" width="24" height="18"/>
-                <path d="M42 35h12M42 63h12M18 80v6m60-6v6" stroke-width="2"/>
-              </svg>
+          <article class="card reveal" style="--delay:90ms">
+            <div class="card-top">
+              <div class="card-meta">ПЛАТФОРМА HGX</div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <div class="product-meta mono">02 / ПЛАТФОРМА HGX</div>
-            <h3 class="card-title">HGX H200</h3>
+            <div class="card-mark" aria-hidden="true"></div>
+            <h3 class="card-display">HGX H200</h3>
             <p class="card-sub">Проверенная платформа</p>
-            <p class="body card-copy">Сбалансированный вариант для крупных задач обучения и многоузловых кластеров.</p>
+            <p class="card-copy">Сбалансированный вариант для крупных задач обучения и многоузловых кластеров.</p>
           </article>
-          <article class="product">
-            <div class="product-icon" aria-hidden="true">
-              <svg viewBox="0 0 96 96">
-                <path d="M8 82h80" stroke-width="2.5"/>
-                <rect x="12" y="26" width="8" height="46" stroke-width="1.6"/><rect x="22" y="26" width="8" height="46" stroke-width="1.6"/>
-                <rect x="32" y="26" width="8" height="46" stroke-width="1.6"/><rect class="fill" x="42" y="26" width="8" height="46"/>
-                <rect x="52" y="26" width="8" height="46" stroke-width="1.6"/><rect x="62" y="26" width="8" height="46" stroke-width="1.6"/>
-                <rect x="72" y="26" width="8" height="46" stroke-width="1.6"/><rect x="82" y="26" width="6" height="46" stroke-width="1.6"/>
-                <circle class="node" cx="46" cy="12" r="5"/><path d="M46 20v4" stroke-width="2"/>
-              </svg>
+          <article class="card reveal" style="--delay:180ms">
+            <div class="card-top">
+              <div class="card-meta">ВОСЕМЬ КАРТ</div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <div class="product-meta mono">03 / ВОСЕМЬ КАРТ</div>
-            <h3 class="card-title">H200 × 8</h3>
+            <div class="card-mark" aria-hidden="true"></div>
+            <h3 class="card-display">H200 × 8</h3>
             <p class="card-sub">Восьмикарточный сервер</p>
-            <p class="body card-copy">Восемь ускорителей H200 в одной системе: предсказуемая сборка и понятная интеграция в существующую инфраструктуру.</p>
+            <p class="card-copy">Восемь ускорителей H200 в одной системе: предсказуемая сборка и понятная интеграция в существующую инфраструктуру.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- approach -->
-    <section class="section approach" id="approach">
-      <div class="container">
-        <div class="section-head">
-          <div class="mono section-label" data-reveal>03 / ПОДХОД</div>
-          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Собрано</span> <span data-split>под обучение</span></h2>
-        </div>
-        <div class="grid-four" data-reveal>
-          <article class="cell">
-            <h3 class="cell-label">Память</h3>
-            <div class="diagram" aria-hidden="true">
-              <svg viewBox="0 0 200 130">
-                <path d="M26 26h19m-19 39h19m-19 39h19m110-78h19m-19 39h19m-19 39h19M26 26v78m148-78v78" stroke-width="1.6"/>
-                <rect x="45" y="12" width="110" height="28" stroke-width="1.6"/><rect x="45" y="51" width="110" height="28" stroke-width="1.6"/><rect x="45" y="90" width="110" height="28" stroke-width="1.6"/>
-                <rect class="fill" x="57" y="22" width="22" height="8"/><rect class="fill" x="57" y="61" width="22" height="8"/><rect class="fill" x="57" y="100" width="22" height="8"/>
-                <rect class="fill" x="126" y="61" width="16" height="8"/><circle class="node" cx="174" cy="26" r="5"/>
-              </svg>
-            </div>
-            <p class="body cell-copy">Большой объём высокопроизводительной памяти: модель, градиенты и состояние оптимизатора остаются внутри одной машины.</p>
-          </article>
-          <article class="cell">
-            <h3 class="cell-label">Связь</h3>
-            <div class="diagram" aria-hidden="true">
-              <svg viewBox="0 0 200 130">
-                <circle cx="100" cy="65" r="50" stroke-dasharray="4 6" opacity="0.5"/>
-                <circle cx="100" cy="65" r="30" stroke-width="1.6"/>
-                <path d="M100 65L28 20m72 45l72-45M100 65L28 110m72-45l72 45" stroke-width="2.2"/>
-                <rect class="fill" x="18" y="10" width="20" height="20"/><rect class="fill" x="162" y="10" width="20" height="20"/>
-                <rect class="fill" x="18" y="100" width="20" height="20"/><rect class="fill" x="162" y="100" width="20" height="20"/>
-                <circle class="fill" cx="100" cy="65" r="15"/>
-              </svg>
-            </div>
-            <p class="body cell-copy">Высокоскоростное соединение между ускорителями и узлами — обучение масштабируется без узких мест.</p>
-          </article>
-          <article class="cell">
-            <h3 class="cell-label">Тепло</h3>
-            <div class="diagram" aria-hidden="true">
-              <svg viewBox="0 0 200 130">
-                <circle cx="42" cy="65" r="32" stroke-width="1.6"/><circle cx="42" cy="65" r="10" class="fill"/>
-                <path d="M42 33l14 32-14 32-14-32z" stroke-width="1.6"/>
-                <path d="M74 65c28 0 28-42 56-42s28 84 56 84" stroke-width="2.6"/>
-                <circle class="fill" cx="100" cy="35" r="6"/><circle class="fill" cx="130" cy="65" r="6"/><circle class="fill" cx="170" cy="101" r="6"/>
-              </svg>
-            </div>
-            <p class="body cell-copy">Контур охлаждения рассчитан на долгую нагрузку: частота не проседает в середине запуска.</p>
-          </article>
-          <article class="cell">
-            <h3 class="cell-label">Поставка</h3>
-            <div class="diagram" aria-hidden="true">
-              <svg viewBox="0 0 200 130">
-                <path d="M20 108h52V76h52V44h58" stroke-width="2.6"/>
-                <rect class="fill" x="18" y="98" width="20" height="20"/>
-                <rect x="66" y="66" width="20" height="20" stroke-width="1.6"/><rect x="118" y="34" width="20" height="20" stroke-width="1.6"/>
-                <rect class="fill" x="158" y="30" width="28" height="28"/>
-                <path class="check" d="M164 44l6 6 10-12" stroke-width="2.6"/>
-              </svg>
-            </div>
-            <p class="body cell-copy">От подбора конфигурации до установки на площадке — один технический контакт на весь проект.</p>
-          </article>
+    <section id="supply">
+      <canvas class="wash" data-intensity="0.14" data-scale="2.8" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="section-label reveal">Поставка</p>
+        <h2 class="reveal">В поставку входит</h2>
+        <p class="lead reveal">Техническая часть работы — от первого разговора до первого запуска.</p>
+        <div class="stages">
+          <div class="stage reveal" style="--delay:0ms"><strong>Подбор</strong><span>Подбираем платформу и комплектацию под задачу обучения.</span></div>
+          <div class="stage reveal" style="--delay:90ms"><strong>Сборка</strong><span>Собираем, проверяем компоненты и проводим нагрузочный тест.</span></div>
+          <div class="stage reveal" style="--delay:180ms"><strong>Сеть</strong><span>Настраиваем высокоскоростное соединение между узлами.</span></div>
+          <div class="stage reveal" style="--delay:270ms"><strong>Передача</strong><span>Готовим документацию и помогаем с первым запуском.</span></div>
         </div>
       </div>
     </section>
-
-    <!-- supply -->
-    <section class="section supply" id="supply">
-      <div class="container supply-grid">
-        <div class="supply-left">
-          <div class="mono section-label" data-reveal>04 / ПОСТАВКА</div>
-          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>В поставку</span> <span data-split>входит:</span></h2>
-          <p class="body supply-copy" data-reveal>Техническая часть работы — от первого разговора до первого запуска.</p>
-          <a class="btn btn-outline" href="#contacts" data-reveal>Оставить заявку</a>
-        </div>
-        <ul class="bracket-list" data-reveal>
-          <li>Подбор платформы и комплектации под задачу обучения</li>
-          <li>Сборка, проверка компонентов и нагрузочный тест</li>
-          <li>Настройка высокоскоростного соединения и сетевой связности узлов</li>
-          <li>Подготовка документации и передача системы</li>
-          <li>Сопровождение при установке и первом запуске</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- contacts -->
-    <section class="section contacts" id="contacts">
-      <div class="container">
-        <div class="section-head contacts-head">
-          <div class="mono section-label" data-reveal>05 / КОНТАКТЫ</div>
-          <h2 class="heading" data-split-lead="1"><span class="lemon" data-split>Обсудим</span> <span data-split>ваш сервер?</span></h2>
-        </div>
-
+    <section id="contacts">
+      <canvas class="wash" data-intensity="0.12" data-scale="2.6" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="section-label reveal">Контакты</p>
+        <h2 class="reveal">Обсудим ваш сервер?</h2>
+        <p class="lead reveal">Расскажите о задаче и сроках. Вернёмся с подходящей конфигурацией.</p>
         <div class="contacts-grid">
-          <div class="contact-details" data-reveal>
-            <div class="mono example-head">КОНТАКТЫ</div>
-            <dl class="example-list">
-              <div class="example-row">
-                <dt class="mono">ТЕЛЕФОН</dt>
-                <dd><a href="tel:+79990000000">+7 (999) 000-00-00</a></dd>
-              </div>
-              <div class="example-row">
-                <dt class="mono">TELEGRAM</dt>
-                <dd><a href="https://t.me/servera" target="_blank" rel="noopener noreferrer">@servera</a></dd>
-              </div>
-              <div class="example-row">
-                <dt class="mono">ПОЧТА</dt>
-                <dd><a href="mailto:servera@servera.com">servera@servera.com</a></dd>
-              </div>
-            </dl>
+          <div class="contact-list">
+            <div class="contact-item"><span>ТЕЛЕФОН</span><a href="tel:+79990000000">+7 (999) 000-00-00</a></div>
+            <div class="contact-item"><span>TELEGRAM</span><a href="https://t.me/servera" target="_blank" rel="noopener noreferrer">@servera</a></div>
+            <div class="contact-item"><span>ПОЧТА</span><a href="mailto:servera@servera.com">servera@servera.com</a></div>
           </div>
-
-          <form class="lead-form" id="leadForm" novalidate data-reveal>
-            <div class="form-head mono">ЗАЯВКА НА ПОСТАВКУ</div>
-
-            <div class="field-group">
-              <label class="field-label" for="name">Имя</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="nameError">
+          <form class="form" id="leadForm" novalidate>
+            <label>
+              <span>Имя</span>
+              <input name="name" type="text" required placeholder="Как к вам обращаться" aria-describedby="nameError" />
               <span class="field-error" id="nameError" aria-live="polite"></span>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="contact">Телефон или Telegram</label>
-              <input id="contact" name="contact" type="text" inputmode="text" autocomplete="off" placeholder="+7 (999) 123-45-67 или @username" aria-describedby="contactError">
+            </label>
+            <label>
+              <span>Телефон или Telegram</span>
+              <input name="contact" type="text" required placeholder="+7 (999) 123-45-67 или @username" aria-describedby="contactError" />
               <span class="field-error" id="contactError" aria-live="polite"></span>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="comment">Комментарий</label>
-              <textarea id="comment" name="comment" rows="3" placeholder="Задача, платформа, сроки и пожелания" aria-describedby="commentError"></textarea>
+            </label>
+            <label>
+              <span>Комментарий</span>
+              <textarea name="comment" rows="3" required placeholder="Задача, платформа, сроки" aria-describedby="commentError"></textarea>
               <span class="field-error" id="commentError" aria-live="polite"></span>
-            </div>
-
-            <button class="btn btn-block form-submit" type="submit">Отправить заявку</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </label>
+            <button type="submit">Отправить заявку</button>
+            <p class="status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="footer">
-    <div class="container">
+  <footer>
+    <div class="wrap">
       <div class="footer-top">
-        <div class="footer-status mono"><span class="status-dot"></span> ВСЕ СИСТЕМЫ / ОБУЧЕНИЕ</div>
-        <a class="btn btn-outline footer-btn" href="#top">Наверх ↑</a>
+        <div class="system-status"><span class="status-dot"></span><span>ВСЕ СИСТЕМЫ / ОБУЧЕНИЕ</span></div>
+        <a class="to-top" href="#top">Наверх ↑</a>
       </div>
       <div class="footer-main">
-        <a class="footer-wordmark" href="#top" aria-label="серверы — наверх">серверы<span>.</span></a>
+        <a class="footer-wordmark" href="#top">серверы<span>.</span></a>
         <div class="sitemap">
-          <div class="sitemap-col">
-            <h3 class="mono sitemap-head">РАЗДЕЛЫ</h3>
+          <div>
+            <h3>РАЗДЕЛЫ</h3>
             <a href="#platforms">Платформы</a>
-            <a href="#approach">Подход</a>
             <a href="#supply">Поставка</a>
             <a href="#contacts">Заявка</a>
           </div>
-          <div class="sitemap-col">
-            <h3 class="mono sitemap-head">ПЛАТФОРМЫ</h3>
+          <div>
+            <h3>ПЛАТФОРМЫ</h3>
             <a href="#platforms">B300</a>
             <a href="#platforms">HGX H200</a>
             <a href="#platforms">H200 × 8</a>
           </div>
-          <div class="sitemap-col">
-            <h3 class="mono sitemap-head">ЗАЯВКА</h3>
-            <a href="#contacts">Имя</a>
-            <a href="#contacts">Телефон или Telegram</a>
-            <a href="#contacts">Комментарий</a>
+          <div>
+            <h3>ЗАЯВКА</h3>
+            <span>Имя</span>
+            <span>Телефон или Telegram</span>
+            <span>Комментарий</span>
           </div>
         </div>
       </div>
-      <div class="footer-bottom mono">
+      <div class="footer-bottom">
         <span>© 2026 серверы</span>
         <span>Только для обучения больших моделей</span>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      const hero = document.getElementById('hero');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bayer = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+      const CELL = 4;
+      let stars = [];
+      let frame = 0;
+
+      const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+      const mix = (a,b,t) => a + (b-a)*t;
+      const smoothstep = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+      function hex(v) {
+        const s = getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+        if (s.startsWith('#')) {
+          const n = parseInt(s.slice(1),16);
+          return [(n>>16)&255,(n>>8)&255,n&255];
+        }
+        return [0,0,0];
+      }
+      function colour(tone) {
+        const paper = hex('--preview-paper');
+        const grey = hex('--preview-grey');
+        const ink = hex('--preview-ink');
+        const a = tone < 0.5 ? paper : grey;
+        const b = tone < 0.5 ? grey : ink;
+        const k = tone < 0.5 ? tone*2 : (tone-0.5)*2;
+        return `rgb(${Math.round(mix(a[0],b[0],k))},${Math.round(mix(a[1],b[1],k))},${Math.round(mix(a[2],b[2],k))})`;
+      }
+
+      function drawWash(canvas) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
+          canvas.width = Math.round(w*dpr);
+          canvas.height = Math.round(h*dpr);
+        }
+        const ctx2 = canvas.getContext('2d');
+        ctx2.setTransform(dpr,0,0,dpr,0,0);
+        ctx2.clearRect(0,0,w,h);
+        const intensity = parseFloat(canvas.dataset.intensity || '0.15');
+        const scale = parseFloat(canvas.dataset.scale || '3');
+        const rx = Math.ceil(w/CELL), ry = Math.ceil(h/CELL);
+        for (let y=0; y<ry; y++) {
+          for (let x=0; x<rx; x++) {
+            const uvx = (x+0.5)/rx;
+            const uvy = 1 - (y+0.5)/ry;
+            const wave = clamp(0.5 + 0.22*Math.sin((uvx*scale + uvy*1.7)*6) + 0.18*Math.sin((uvy*scale - uvx*2.3)*5 + 1.4), 0, 1);
+            const edge = smoothstep(0,0.18,uvy) * smoothstep(0,0.16,1-uvy);
+            const tone = clamp(intensity * wave * edge, 0, 1);
+            const q = Math.round(tone*16)/16;
+            if (q <= 0) continue;
+            if (q <= (bayer[y%4][x%4]+0.5)/16) continue;
+            ctx2.fillStyle = colour(q);
+            ctx2.fillRect(x*CELL, y*CELL, CELL, CELL);
+          }
+        }
+      }
+
+      const washes = Array.from(document.querySelectorAll('.wash'));
+      function drawWashes() { washes.forEach(drawWash); }
+
+      function seedStars(w, h) {
+        const count = Math.max(120, Math.round(w * h / 5200));
+        stars = Array.from({ length: count }, function () {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.3 + Math.random() * 1.3,
+            a: 0.18 + Math.random() * 0.55,
+            speed: 0.4 + Math.random() * 1.2,
+            phase: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.9
+          };
+        });
+      }
+
+      function drawStars(t) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pw = Math.round(w * dpr);
+        const ph = Math.round(h * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+          seedStars(w, h);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const glow = ctx.createRadialGradient(w * 0.78, h * 0.3, 0, w * 0.78, h * 0.3, Math.max(w, h) * 0.55);
+        glow.addColorStop(0, "rgba(90, 110, 150, 0.14)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < stars.length; i++) {
+          const star = stars[i];
+          const y = (star.y - t * star.speed * 6 % h + h) % h;
+          const twinkle = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * star.speed * 1.6 + star.phase);
+          ctx.globalAlpha = star.a * twinkle;
+          ctx.fillStyle = star.warm ? "#f2ff66" : "#ffffff";
+          ctx.beginPath();
+          ctx.arc(star.x, y, star.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      let running = false;
+      let heroInView = true;
+      function tick() {
+        if (!running) return;
+        drawStars(performance.now() / 1000);
+        frame = requestAnimationFrame(tick);
+      }
+      function setRunning(next) {
+        if (next === running) return;
+        running = next;
+        if (running) frame = requestAnimationFrame(tick);
+        else cancelAnimationFrame(frame);
+      }
+      function updateRunning() { setRunning(!reduced && heroInView && !document.hidden); }
+      if ('IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(function (entries) {
+          heroInView = entries[0].isIntersecting;
+          if (heroInView) drawStars(reduced ? 6 : performance.now() / 1000);
+          updateRunning();
+        }, { threshold: 0 });
+        heroObserver.observe(hero);
+      }
+      document.addEventListener('visibilitychange', updateRunning);
+      window.addEventListener('resize', function () { drawStars(reduced ? 6 : performance.now() / 1000); drawWashes(); });
+      drawStars(reduced ? 6 : performance.now() / 1000);
+      updateRunning();
+      drawWashes();
+
+      const header = document.getElementById('header');
+      const menuToggle = document.getElementById('menuToggle');
+      const navScrim = document.getElementById('navScrim');
+      const navLinks = Array.from(document.querySelectorAll('#nav a[href^="#"]'));
+
+      function setMenu(open) {
+        header.classList.toggle('nav-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        navScrim.hidden = !open;
+      }
+      function closeMenu(restore) {
+        setMenu(false);
+        if (restore) menuToggle.focus();
+      }
+      menuToggle.addEventListener('click', function () { setMenu(!header.classList.contains('nav-open')); });
+      navScrim.addEventListener('click', function () { closeMenu(true); });
+      navLinks.forEach(function (link) { link.addEventListener('click', function () { closeMenu(false); }); });
+      document.addEventListener('keydown', function (event) {
+        if (!header.classList.contains('nav-open')) return;
+        if (event.key === 'Escape') { closeMenu(true); return; }
+        if (event.key !== 'Tab') return;
+        const focusables = [menuToggle].concat(navLinks);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 700) closeMenu(false); });
+
+      if ('IntersectionObserver' in window) {
+        const sections = navLinks
+          .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+          .filter(Boolean);
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (link) {
+              const active = link.getAttribute('href') === '#' + entry.target.id;
+              link.classList.toggle('active', active);
+              if (active) link.setAttribute('aria-current', 'page');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        sections.forEach(function (section) { sectionObserver.observe(section); });
+      }
+
+      const revealItems = Array.from(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !reduced) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+
+      const form = document.getElementById('leadForm');
+      const status = document.getElementById('formStatus');
+      const fields = [
+        { input: form.elements.namedItem('name'), error: document.getElementById('nameError') },
+        { input: form.elements.namedItem('contact'), error: document.getElementById('contactError') },
+        { input: form.elements.namedItem('comment'), error: document.getElementById('commentError') }
+      ];
+      function setError(field, message) {
+        field.error.textContent = message || '';
+        if (message) field.input.setAttribute('aria-invalid', 'true');
+        else field.input.removeAttribute('aria-invalid');
+      }
+      function validate(field) {
+        const value = field.input.value.trim();
+        if (field.input === form.elements.namedItem('name')) {
+          return value.length < 2 ? 'Укажите, как к вам обращаться' : '';
+        }
+        if (field.input === form.elements.namedItem('contact')) {
+          if (!value) return 'Укажите телефон или Telegram';
+          const digits = value.replace(/\D/g, '');
+          const phone = digits.length === 11 && (digits[0] === '7' || digits[0] === '8');
+          const telegram = /^@[A-Za-z0-9_]{4,}$/.test(value);
+          return (!phone && !telegram) ? 'Нужен номер +7 с 10 цифрами или Telegram @username' : '';
+        }
+        return value ? '' : 'Опишите задачу';
+      }
+      fields.forEach(function (field) {
+        field.input.addEventListener('input', function () {
+          setError(field, '');
+          status.textContent = '';
+          status.classList.remove('error');
+        });
+        field.input.addEventListener('blur', function () { setError(field, validate(field)); });
+      });
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = '';
+        status.classList.remove('error');
+
+        let firstInvalid = null;
+        fields.forEach(function (field) {
+          const message = validate(field);
+          setError(field, message);
+          if (message && !firstInvalid) firstInvalid = field.input;
+        });
+        if (firstInvalid) {
+          status.textContent = 'Проверьте выделенные поля.';
+          status.classList.add('error');
+          firstInvalid.focus();
+          return;
+        }
+
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        status.textContent = 'Проверяем заявку…';
+        setTimeout(function () {
+          button.disabled = false;
+          status.textContent = 'Заявка заполнена. Отправка на сервер будет подключена позже.';
+          form.reset();
+          fields.forEach(function (field) { setError(field, ''); });
+        }, 600);
+      });
+    })();
+  </script>
 </body>
 </html>
